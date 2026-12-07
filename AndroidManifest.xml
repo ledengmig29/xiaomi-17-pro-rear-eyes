@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.reareyes.offline" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
+  <application android:label="背屏眼睛 · 离线" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:allowBackup="false">
+    <meta-data android:name="miui.rear.policy" android:value="1"/>
+    <activity android:name=".Launch" android:exported="true" android:excludeFromRecents="true" android:theme="@android:style/Theme.NoDisplay">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name=".Eyes" android:exported="true" android:excludeFromRecents="true" android:resizeableActivity="true" android:launchMode="singleTask" android:taskAffinity="local.reareyes.offline.rear" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode"/>
+  </application>
+</manifest>
