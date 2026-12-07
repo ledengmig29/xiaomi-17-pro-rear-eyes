@@ -4,6 +4,11 @@ package local.reareyes.offline;
 //                     java -ea -cp build/check local.reareyes.offline.AppearanceCheck
 public class AppearanceCheck {
     public static void main(String[] args) {
+        assert Appearance.rearWindowBrightness(true, 75) == -1f;
+        assert Appearance.rearWindowBrightness(false, 0) == .01f;
+        assert Appearance.rearWindowBrightness(false, 65) == .65f;
+        assert Appearance.rearWindowBrightness(false, 100) == 1f;
+        assert Appearance.rearWindowBrightness(false, 150) == 1f;
         assert "#B060FF".equals(Appearance.hexColor("  #b060Ff  "));
         assert "#000000".equals(Appearance.hexColor("000000"));
         for (String bad : new String[]{null, "", "original", "123", "#11111g", "0xFFFFFF", "#FFFFFFFF"}) {

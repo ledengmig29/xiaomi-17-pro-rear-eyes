@@ -57,6 +57,7 @@ public class Launch extends Activity {
         previewBox.topMargin = dp(14);
         page.addView(preview, previewBox);
 
+        addBrightnessControls();
         heading("眼睛与眉毛颜色", 18, 20);
         LinearLayout row = null;
         for (int i = 0; i < colors.length; i++) {
@@ -87,6 +88,46 @@ public class Launch extends Activity {
         page.addView(retry);
         refresh();
         startRear();
+    }
+
+    private void addBrightnessControls() {
+        heading("背屏亮度", 18, 20);
+        Switch followSystem = new Switch(this);
+        followSystem.setText("跟随系统");
+        followSystem.setTextColor(TEXT);
+        followSystem.setMinHeight(dp(48));
+        followSystem.setChecked(prefs.getBoolean(Appearance.AUTO_BRIGHTNESS_KEY, true));
+        page.addView(followSystem);
+
+        LinearLayout controls = row();
+        controls.setGravity(Gravity.CENTER_VERTICAL);
+        SeekBar slider = new SeekBar(this);
+        slider.setContentDescription("手动背屏亮度");
+        slider.setMin(1);
+        slider.setMax(100);
+        slider.setProgress(prefs.getInt(Appearance.BRIGHTNESS_KEY, Appearance.DEFAULT_BRIGHTNESS));
+        slider.setProgressTintList(ColorStateList.valueOf(ACCENT));
+        slider.setThumbTintList(ColorStateList.valueOf(ACCENT));
+        controls.addView(slider, new LinearLayout.LayoutParams(0, dp(48), 1));
+        TextView value = new TextView(this);
+        value.setGravity(Gravity.END);
+        value.setTextColor(TEXT);
+        value.setText(slider.getProgress() + "%");
+        controls.addView(value, new LinearLayout.LayoutParams(dp(50), -2));
+        controls.setVisibility(followSystem.isChecked() ? View.GONE : View.VISIBLE);
+
+        followSystem.setOnCheckedChangeListener((button, checked) -> {
+            controls.setVisibility(checked ? View.GONE : View.VISIBLE);
+            prefs.edit().putBoolean(Appearance.AUTO_BRIGHTNESS_KEY, checked).apply();
+        });
+        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
+                value.setText(progress + "%");
+                if (fromUser) prefs.edit().putInt(Appearance.BRIGHTNESS_KEY, progress).apply();
+            }
+            @Override public void onStartTrackingTouch(SeekBar bar) {}
+            @Override public void onStopTrackingTouch(SeekBar bar) {}
+        });
     }
 
     private void startRear() {

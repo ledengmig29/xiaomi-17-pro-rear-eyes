@@ -6,6 +6,9 @@ final class Appearance {
     static final String STORE = "appearance";
     static final String COLOR_KEY = "eye_color";
     static final String MOOD_KEY = "mood";
+    static final String AUTO_BRIGHTNESS_KEY = "rear_brightness_follow_system";
+    static final String BRIGHTNESS_KEY = "rear_brightness_percent";
+    static final int DEFAULT_BRIGHTNESS = 50;
     static final String ORIGINAL = "original";
 
     enum Mood {
@@ -33,5 +36,9 @@ final class Appearance {
         if (digits.startsWith("#")) digits = digits.substring(1);
         if (!digits.matches("[0-9a-fA-F]{6}")) return null;
         return "#" + digits.toUpperCase(Locale.ROOT);
+    }
+
+    static float rearWindowBrightness(boolean followSystem, int percent) {
+        return followSystem ? -1f : Math.max(1, Math.min(100, percent)) / 100f;
     }
 }
