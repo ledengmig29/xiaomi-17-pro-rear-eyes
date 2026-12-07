@@ -44,7 +44,7 @@ def build():
         classes = work / "classes"
         classes.mkdir()
         run(jdk / ("javac" + suffix), "-encoding", "UTF-8", "-source", "8", "-target", "8",
-            "-bootclasspath", android_jar, "-d", classes, *sorted((ROOT / "src").glob("*.java")))
+            "-bootclasspath", os.pathsep.join(map(str, (android_jar, tools / "core-lambda-stubs.jar"))), "-d", classes, *sorted((ROOT / "src").glob("*.java")))
         java = jdk / ("java" + suffix)
         run(java, "-cp", tools / "lib" / "d8.jar", "com.android.tools.r8.D8",
             "--min-api", "30", "--lib", android_jar, "--output", work, *sorted(classes.rglob("*.class")))
